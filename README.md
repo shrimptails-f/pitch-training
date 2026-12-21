@@ -8,7 +8,7 @@ WSL と Docker Desktop を起動し、VS Code の Dev Containers 拡張でこの
 
 コンテナ内で `task doctor` を実行してツールを確認できる。`task codex` と `task claude` は承認やサンドボックスを省略するオプションで起動するため、実行内容を確認して利用する。
 
-WSL の `~/.codex` と `~/.claude` は書き込み可能な状態で共有され、認証・設定・履歴へのコンテナからの変更はホストにも反映される。Claude は `CLAUDE_CONFIG_DIR=~/.claude` を使用し、ホストの `~/.claude.json` は直接マウントしない。ホストに認証がなければ初回ログインが必要。GitHub CLI の設定は読み取り専用で共有する（[利用方法](docs/github-cli.md)）。各ディレクトリは事前にホスト上に存在し、UID 1000 のユーザーがアクセスできる必要がある。
+WSL の `~/.codex` と `~/.claude` は書き込み可能な状態で共有され、認証・設定・履歴へのコンテナからの変更はホストにも反映される。Claude は `CLAUDE_CONFIG_DIR=~/.claude` を使用し、ホストの `~/.claude.json` は直接マウントしない。ホストに認証がなければ初回ログインが必要。GitHub CLI の設定は読み取り専用で共有する（[利用方法](.agents/skills/pitch-training-git-workflow/SKILL.md)）。各ディレクトリは事前にホスト上に存在し、UID 1000 のユーザーがアクセスできる必要がある。
 
 履歴は共有ディレクトリに残るが、作業ディレクトリのパスごとに一覧される。コンテナ内のパスは `/workspace/pitch-training` に固定され、ホストとは異なるため、ホスト側の履歴が通常の再開一覧に出ないことがある。Codex は `codex resume --all` でも検索できる。Claude Code は `cleanupPeriodDays` の設定に応じて古い履歴を削除する。
 

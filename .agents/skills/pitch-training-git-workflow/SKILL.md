@@ -5,8 +5,15 @@ description: pitch-training リポジトリの Issue、ブランチ、コミッ�
 
 # pitch-training Git / GitHub 運用
 
-- GitHub 操作はルートの `AGENTS.md` と `docs/github-cli.md` に従う。非対話 Bash では `source scripts/gh-wrappers.bash` を実行し、このリポジトリには `ghp`、他リポジトリの参照には `ghw` を使う。認証失敗時に別の認証へ切り替えない。
+- GitHub 操作はルートの `AGENTS.md` にも従う。
 - 変更対象の設定・スクリプト・スキルに応じて既存の検証手順を確認し、適切な検証を実行する。文書のみの変更では `git diff --check` を確認する。
+
+## GitHub CLI と認証
+
+- WSL の `~/.config/gh` は Dev Container に読み取り専用で共有される。ホスト側にディレクトリと有効な認証が必要で、更新や再認証はホスト側で行う。読み取り専用マウントは GitHub API の操作権限を制限しない。
+- コンテナの対話 Bash ではラッパーが自動で読み込まれる。非対話 Bash では `source /usr/local/share/gh-wrappers.bash`、ホストでは `source scripts/gh-wrappers.bash` を実行する。
+- `ghp` はこのリポジトリ用の保存済み認証、`ghw` は他リポジトリの読み取り用の `~/.config/gh/read-token` を使う。認証エラー時は別の認証に切り替えない。ラッパーは Git の push 認証を切り替えない。
+- 認証の準備は [設定手順](https://qiita.com/shrimpTail/items/e47687af08cf8910d128) を参照し、認証情報の内容を表示しない。
 
 ## 着手前
 

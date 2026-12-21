@@ -6,6 +6,6 @@
 - [コーディング規約](coding_rules.md)：TypeScript、React、Tailwind、テスト
 - [デザインガイドライン](design_guidelines.md)：画面状態、音程グラフ、アクセシビリティ
 - [技術スタック](technology_stack.md)：採用方針、未決定事項、品質確認
-- [GitHub CLI](github-cli.md)：認証とラッパーの利用方法
+- [Git / GitHub 運用スキル](../.agents/skills/pitch-training-git-workflow/SKILL.md)：認証とラッパーの利用方法
 
 これらは実装前の方針であり、ライブラリや画面が導入済みであることを意味しない。
