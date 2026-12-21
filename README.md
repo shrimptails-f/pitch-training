@@ -1,6 +1,6 @@
 # 音程トレーニング
 
-仕様は [開発仕様書](pitch-training-spec.md) を参照。現在は開発環境のみで、アプリはまだ実装されていない。
+仕様は [開発仕様書](pitch-training-spec.md)、実装方針は [開発ガイド](docs/README.md) を参照。現在は開発環境のみで、アプリはまだ実装されていない。
 
 ## Dev Container
 

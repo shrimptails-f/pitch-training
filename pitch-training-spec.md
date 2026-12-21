@@ -18,7 +18,7 @@
 | 用途 | 技術 |
 | --- | --- |
 | フロントエンド | React / TypeScript / Vite |
-| UI | MUI（Material UI） / Material Icons |
+| UI・スタイリング | 自作コンポーネント / Tailwind CSS |
 | 状態管理 | ReactのuseState・Context（共有状態が必要な場合） |
 | 画面遷移 | React Router |
 | マイク入力・お手本再生 | Web Audio API |
@@ -289,6 +289,7 @@ AIは使用せず、過去の試行結果から集計する。
 - リアルタイム描画用の履歴は一定長のバッファで管理し、長時間の練習でメモリが増え続けないようにする。
 - 時間、乱数、音声入力はテスト時に差し替えられるようにする。
 - 過剰なレイヤー分割や抽象化は避け、実際に責務が異なる処理のみを分離する。
+- UIは標準HTML要素と自作コンポーネントを基本とし、Tailwind CSSでスタイリングする。操作やアクセシビリティの実装が複雑な部品については、必要に応じてヘッドレスUIライブラリの導入を検討する。
 - 入力異常や処理失敗時に進行不能な状態を残さず、再試行・設定変更・終了ができるようにする。
 
 ## 11. 非機能要件
@@ -351,7 +352,7 @@ AIは使用せず、過去の試行結果から集計する。
 - Web Audio API: https://developer.mozilla.org/docs/Web/API/Web_Audio_API
 - getUserMedia: https://developer.mozilla.org/docs/Web/API/MediaDevices/getUserMedia
 - React: https://react.dev/
-- MUI: https://mui.com/
+- Tailwind CSS: https://tailwindcss.com/
 - React Router: https://reactrouter.com/
 - Vitest: https://vitest.dev/
 
