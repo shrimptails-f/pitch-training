@@ -1,0 +1,80 @@
+name: Frontend CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      # アプリの初期化前は検査対象がないことを表示する。片方だけ存在する場合は失敗させる。
+      - name: Check application files
+        id: app
+        shell: bash
+        run: |
+          if [[ -f package.json && -f pnpm-lock.yaml ]]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          elif [[ ! -f package.json && ! -f pnpm-lock.yaml ]]; then
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+            echo 'アプリが未作成のため、lint・テスト・ビルドは未実施です。' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'package.json と pnpm-lock.yaml を両方コミットしてください。' >&2
+            exit 1
+          fi
+
+      - name: Set up pnpm
+        if: steps.app.outputs.ready == 'true'
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.4.2
+
+      - name: Set up Node.js
+        if: steps.app.outputs.ready == 'true'
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Set up safe-chain
+        if: steps.app.outputs.ready == 'true'
+        env:
+          SAFE_CHAIN_VERSION: 1.5.20
+          SAFE_CHAIN_INSTALLER_SHA256: 0ad25efe15d1fa56105157a454d647223e78eb0c53d1f85e3d10afcd722e7bfd
+        run: |
+          curl -fsSL "https://github.com/AikidoSec/safe-chain/releases/download/${SAFE_CHAIN_VERSION}/install-safe-chain.sh" -o /tmp/install-safe-chain.sh
+          echo "${SAFE_CHAIN_INSTALLER_SHA256}  /tmp/install-safe-chain.sh" | sha256sum -c -
+          sh /tmp/install-safe-chain.sh --ci
+          rm /tmp/install-safe-chain.sh
+
+      - name: Install dependencies
+        if: steps.app.outputs.ready == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        if: steps.app.outputs.ready == 'true'
+        run: pnpm lint
+
+      - name: Check formatting
+        if: steps.app.outputs.ready == 'true'
+        run: pnpm format:check
+
+      - name: Test
+        if: steps.app.outputs.ready == 'true'
+        run: pnpm test
+
+      - name: Type check
+        if: steps.app.outputs.ready == 'true'
+        run: pnpm typecheck
+
+      - name: Build
+        if: steps.app.outputs.ready == 'true'
+        run: pnpm build
