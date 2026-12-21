@@ -16,7 +16,7 @@ tasks:
     desc: Codex を起動する
     interactive: true
     cmds:
-      - codex --dangerously-bypass-approvals-and-sandbox
+      - codex --no-daemon --dangerously-bypass-approvals-and-sandbox
   claude:
     desc: Claude Code を起動する
     interactive: true
