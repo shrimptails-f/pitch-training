@@ -6,7 +6,7 @@
 
 WSL と Docker Desktop を起動し、VS Code の Dev Containers 拡張でこのディレクトリを開いて「Reopen in Container」を選ぶ。Dockerfile や Compose の変更後は「Rebuild Container」を実行する。初回ビルドにはインターネット接続が必要。
 
-コンテナ内で `task doctor` を実行してツールを確認できる。`task codex` と `task claude` は承認やサンドボックスを省略するオプションで起動するため、実行内容を確認して利用する。
+コンテナ内で `task doctor` を実行して Node.js、pnpm などのツールを確認できる。`task codex` と `task claude` は承認やサンドボックスを省略するオプションで起動するため、実行内容を確認して利用する。
 
 WSL の `~/.codex` と `~/.claude` は書き込み可能な状態で共有され、認証・設定・履歴へのコンテナからの変更はホストにも反映される。Claude は `CLAUDE_CONFIG_DIR=~/.claude` を使用し、ホストの `~/.claude.json` は直接マウントしない。ホストに認証がなければ初回ログインが必要。GitHub CLI の設定は読み取り専用で共有する（[利用方法](.agents/skills/pitch-training-git-workflow/SKILL.md)）。各ディレクトリは事前にホスト上に存在し、UID 1000 のユーザーがアクセスできる必要がある。
 

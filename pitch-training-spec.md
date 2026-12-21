@@ -18,6 +18,7 @@
 | 用途 | 技術 |
 | --- | --- |
 | フロントエンド | React / TypeScript / Vite |
+| パッケージマネージャー | pnpm |
 | UI・スタイリング | 自作コンポーネント / Tailwind CSS |
 | 状態管理 | ReactのuseState・Context（共有状態が必要な場合） |
 | 画面遷移 | React Router |
