@@ -1,0 +1,23 @@
+version: '3'
+
+tasks:
+  doctor:
+    desc: 開発ツールを確認する
+    cmds:
+      - test "$(id -un)" = dev
+      - node --version
+      - npm --version
+      - task --version
+      - gh --version
+      - codex --version
+      - claude --version
+  codex:
+    desc: Codex を起動する
+    interactive: true
+    cmds:
+      - codex --dangerously-bypass-approvals-and-sandbox
+  claude:
+    desc: Claude Code を起動する
+    interactive: true
+    cmds:
+      - claude --dangerously-skip-permissions

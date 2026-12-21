@@ -1,0 +1,17 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    user: "1000:1000"
+    init: true
+    tty: true
+    working_dir: /workspace/pitch-training
+    environment:
+      CODEX_HOME: /home/dev/.codex
+      CLAUDE_CONFIG_DIR: /home/dev/.claude
+    volumes:
+      - ..:/workspace/pitch-training
+      - ${HOME}/.codex:/home/dev/.codex
+      - ${HOME}/.claude:/home/dev/.claude
+      - ${HOME}/.config/gh:/home/dev/.config/gh:ro

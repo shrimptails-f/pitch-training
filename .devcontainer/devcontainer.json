@@ -1,0 +1,14 @@
+{
+  "name": "pitch-training Dev Container",
+  "dockerComposeFile": "compose.yaml",
+  "service": "app",
+  "workspaceFolder": "/workspace/pitch-training",
+  "remoteUser": "dev",
+  "forwardPorts": [5173],
+  "customizations": {
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode", "redhat.vscode-yaml"],
+      "settings": {"files.eol": "\n", "terminal.integrated.defaultProfile.linux": "bash"}
+    }
+  }
+}
