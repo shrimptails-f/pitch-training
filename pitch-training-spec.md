@@ -26,6 +26,7 @@
 | 音程グラフ | Canvas API |
 | 設定・練習履歴 | localStorage |
 | テスト | Vitest |
+| lint・フォーマット | Biome |
 
 依存ライブラリの利用方法は実装時に現行の公式ドキュメントを確認する。TypeScriptの関数定義は原則としてconstに代入する形式とする。
 
