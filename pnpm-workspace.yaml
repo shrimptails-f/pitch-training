@@ -1,0 +1,2 @@
+# CI の safe-chain と同じく、公開から 48 時間未満の依存を選ばない。
+minimumReleaseAge: 2880
